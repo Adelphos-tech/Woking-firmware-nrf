@@ -62,7 +62,9 @@ static void disconnected_cb(struct bt_conn *conn, uint8_t reason)
 
 	dk_set_led_off(CON_STATUS_LED);
 
-	sys_reboot(SYS_REBOOT_COLD);
+	//sys_reboot(SYS_REBOOT_COLD);
+	 bt_le_adv_start(BT_LE_ADV_CONN_FAST_2, ad, ARRAY_SIZE(ad), NULL, 0);
+	
 }
 
 static void remote_capabilities_cb(struct bt_conn *conn,
